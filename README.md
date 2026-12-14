@@ -1,16 +1,68 @@
-# super_admin_app
+# 🛡️ Super Admin Panel — School Management System
 
-A new Flutter project.
+The control panel for the platform owner of a multi-school SaaS school management system. It handles onboarding schools, managing their apps and admins, subscriptions and billing, and auditing every sensitive action. It's built with **Flutter** (web, desktop and mobile) and **Supabase**.
 
-## Getting Started
+This is part of a three-app school management system:
 
-This project is a starting point for a Flutter application.
+| App | Who uses it | Repo |
+|---|---|---|
+| School App | School admins and teachers | [`School-app-sms`](https://github.com/geetansh22/School-app-sms) |
+| Parents App | Parents and guardians | [`Parents-App-SMS`](https://github.com/geetansh22/Parents-App-SMS) |
+| **Super Admin Panel** (this repo) | Platform owner | `Super-Admin-SMS` |
 
-A few resources to get you started if this is your first Flutter project:
+## ✨ Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- **Dashboard**: platform-wide metrics (schools, students, revenue)
+- **School provisioning**: onboard a new school and create its admin account in one flow
+- **Schools**: list, search, details and status management
+- **School apps**: enable or block app access for each school
+- **Subscriptions and billing**: plans, invoices, payments and financial summaries
+- **Audit logs**: every super-admin action is recorded, with secrets scrubbed before logging
+- **Secure auth**: super-admin login, password recovery and update flow
+- **Responsive layout** for desktop, tablet and mobile
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠 Tech Stack
+
+- **Flutter** (Dart 3): web, desktop and mobile
+- **Riverpod** for state management, **go_router** for routing
+- **Supabase**: Auth, Postgres, RLS and RPC functions
+- Layered architecture: `models → repositories → services → features`
+
+## 📁 Project Structure
+
+```
+lib/
+├── core/          # config, auth state, constants, responsive helpers
+├── models/        # school, subscription, invoice, audit log…
+├── repositories/  # Supabase data access
+├── services/      # business logic
+├── features/      # dashboard, schools, provisioning, billing, audit_logs…
+├── routing/       # go_router setup
+├── theme/         # colors and theme
+└── widgets/       # shared UI components
+```
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/geetansh22/Super-Admin-SMS.git
+cd Super-Admin-SMS
+flutter pub get
+
+flutter run -d chrome \
+  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+```
+
+> 🔒 Privileged operations go through Supabase RPCs protected by RLS. The service-role key is never shipped in the client.
+
+## 🧪 Tests
+
+```bash
+flutter test
+```
+
+## 👤 Author
+
+**Geetansh Dadani** — B.Tech CSE, JECRC Foundation
+GitHub: [@geetansh22](https://github.com/geetansh22)
